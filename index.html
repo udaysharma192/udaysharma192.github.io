@@ -1,13 +1,293 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Uday Sharma is a Lead AI Filmmaking Artist at Gamics Studios, creating cinematic AI stories, mythology sequences and microdramas.">
+  <meta property="og:title" content="Uday Sharma — AI Filmmaking Artist">
+  <meta property="og:description" content="Cinematic stories, built frame by frame with AI.">
+  <meta property="og:type" content="website">
+  <title>Uday Sharma — AI Filmmaking Artist</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11110f;
+      --surface: #1a1a17;
+      --surface-2: #22221d;
+      --line: rgba(244, 238, 220, .13);
+      --text: #f2eee3;
+      --muted: #a8a69a;
+      --gold: #e4b66f;
+      --orange: #e47a4d;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .skip-link { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 10px 14px; color: var(--bg); background: var(--gold); }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(17,17,15,.87); backdrop-filter: blur(16px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 650; letter-spacing: -.02em; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(228,182,111,.65); border-radius: 50%; color: var(--gold); font: 16px var(--serif); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links .nav-contact { padding: 9px 15px; border: 1px solid var(--line); border-radius: 99px; color: var(--text); }
+    .hero { position: relative; overflow: hidden; padding: clamp(70px, 11vw, 132px) 0 82px; }
+    .hero::before { position: absolute; content: ""; width: 620px; height: 620px; right: -230px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(228,182,111,.12), transparent 69%); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: clamp(48px, 8vw, 104px); }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 700; }
+    .eyebrow::before { width: 24px; height: 1px; content: ""; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin: 23px 0 22px; font: 500 clamp(54px, 8vw, 96px)/.99 var(--serif); letter-spacing: -.055em; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .hero-copy { max-width: 560px; color: #c0beb3; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; font-weight: 650; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(228,182,111,.62); }
+    .button-primary { background: var(--gold); border-color: var(--gold); color: #19150f; }
+    .button-primary:hover { background: #f0c888; }
+    .button .arrow { font-size: 16px; line-height: 1; }
+    .hero-visual { position: relative; width: min(100%, 390px); justify-self: end; padding: 12px; border: 1px solid rgba(228,182,111,.32); border-radius: 190px 190px 14px 14px; background: linear-gradient(155deg, rgba(228,182,111,.14), rgba(228,182,111,.015) 47%, rgba(228,122,77,.13)); }
+    .portrait-frame { position: relative; overflow: hidden; height: 440px; border-radius: 180px 180px 8px 8px; background: radial-gradient(ellipse at 50% 20%, #735a3b, #2f2920 42%, #181714 78%); }
+    .portrait-frame::before { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, transparent 52%, rgba(15,15,13,.86)), radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(17,17,15,.35) 100%); z-index: 1; }
+    .portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; filter: saturate(.83) contrast(1.04); }
+    .portrait-caption { position: absolute; z-index: 2; right: 20px; bottom: 21px; left: 20px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+    .portrait-caption strong { display: block; font: 25px/1.1 var(--serif); }
+    .portrait-caption span { color: #d0c9b9; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .project-count { position: absolute; z-index: 3; top: 54px; left: -52px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 8px; background: #1b1b17; box-shadow: 0 12px 36px rgba(0,0,0,.22); }
+    .project-count strong { display: block; color: var(--gold); font: 29px/1 var(--serif); }
+    .project-count span { color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .availability { position: absolute; z-index: 3; right: -22px; bottom: 92px; display: flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 99px; background: #1b1b17; color: #d8d5c9; font-size: 10px; }
+    .availability i { width: 7px; height: 7px; border-radius: 50%; background: #a7c682; box-shadow: 0 0 10px #a7c682; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
+    .stat { padding: 24px 30px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; color: var(--text); font: 28px/1.1 var(--serif); }
+    .stat span { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    section { scroll-margin-top: 90px; }
+    .section { padding: clamp(76px, 10vw, 118px) 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 37px; }
+    .section-heading h2 { margin: 10px 0 0; font: 500 clamp(39px, 5vw, 60px)/1.05 var(--serif); letter-spacing: -.045em; }
+    .section-note { max-width: 320px; margin: 0 0 5px; color: var(--muted); font-size: 13px; }
+    .film-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .film-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); transition: transform .24s ease, border-color .24s ease; }
+    .film-card:hover { transform: translateY(-5px); border-color: rgba(228,182,111,.43); }
+    .art { position: relative; display: flex; min-height: 260px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 21px; isolation: isolate; }
+    .art::before { position: absolute; z-index: -1; inset: 0; content: ""; opacity: .85; }
+    .art::after { position: absolute; z-index: -1; right: -24%; bottom: -57%; width: 110%; height: 105%; border: 1px solid rgba(247,224,174,.17); border-radius: 50%; content: ""; box-shadow: 0 0 0 22px rgba(247,224,174,.025), 0 0 0 48px rgba(247,224,174,.02); }
+    .art-alpha { background: #172429; }
+    .art-alpha::before { background: radial-gradient(ellipse at 50% 8%, rgba(232,191,119,.68), transparent 22%), linear-gradient(165deg, transparent 44%, #0d171a 44.4%), linear-gradient(180deg, #394746, #152126 68%); }
+    .art-hanuman { background: #411e17; }
+    .art-hanuman::before { background: radial-gradient(ellipse at 50% 47%, rgba(249,154,63,.83), transparent 30%), radial-gradient(ellipse at 50% 92%, #b84f21, transparent 55%), linear-gradient(155deg, #241714, #5d2c1b 60%, #171411); }
+    .art-shakuni { background: #201b2a; }
+    .art-shakuni::before { background: radial-gradient(ellipse at 50% 18%, rgba(198,157,100,.67), transparent 23%), linear-gradient(180deg, #3b3040, #1b1921 65%, #11110f); }
+    .art-top { display: flex; align-items: center; justify-content: space-between; color: rgba(250,242,222,.76); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .art-mark { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid rgba(255,241,214,.32); border-radius: 50%; font: 15px var(--serif); }
+    .art-title { color: #fff4dd; font: 500 clamp(29px, 3vw, 39px)/.96 var(--serif); letter-spacing: -.035em; text-shadow: 0 2px 18px rgba(0,0,0,.28); }
+    .art-title small { display: block; margin-bottom: 9px; color: rgba(255,242,218,.72); font: 700 9px/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .film-content { padding: 21px 21px 19px; }
+    .film-content h3 { margin: 0 0 8px; font: 24px/1.1 var(--serif); letter-spacing: -.02em; }
+    .film-content p { min-height: 75px; margin-bottom: 19px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .film-meta { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: #d7d2c5; font-size: 10px; }
+    .text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-size: 11px; font-weight: 650; }
+    .text-link:hover { color: #f4ce91; }
+    .film-note { margin: 17px 0 0; color: #88877e; font-size: 10px; }
+    .about-section { border-block: 1px solid var(--line); background: #151512; }
+    .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(50px, 10vw, 128px); }
+    .about-copy h2 { margin: 11px 0 22px; font: 500 clamp(39px, 5vw, 60px)/1.02 var(--serif); letter-spacing: -.045em; }
+    .about-copy p { max-width: 430px; color: #b5b3a9; font-size: 14px; line-height: 1.85; }
+    .process-list { border-top: 1px solid var(--line); }
+    .process-row { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .process-row span { color: var(--gold); font: 15px var(--serif); }
+    .process-row strong { display: block; font-size: 13px; font-weight: 650; }
+    .process-row p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .experience { margin-top: 32px; }
+    .experience-label { margin-bottom: 12px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .experience-item { display: flex; justify-content: space-between; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .experience-item strong { display: block; font-size: 12px; }
+    .experience-item span, .experience-item time { color: var(--muted); font-size: 10px; }
+    .dev-section { padding-top: 82px; }
+    .dev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .dev-card { padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .dev-card .dev-number { color: var(--gold); font: 14px var(--serif); }
+    .dev-card h3 { margin: 17px 0 7px; font: 22px/1.1 var(--serif); }
+    .dev-card p { min-height: 58px; margin: 0 0 17px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .dev-links { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 17px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .dev-links a { color: var(--gold); font-size: 10px; font-weight: 650; }
+    .dev-links a:hover { color: #f4ce91; }
+    .dev-title-link { transition: color .2s ease; }
+    .dev-title-link:hover { color: var(--gold); }
+    .contact { padding: clamp(78px, 11vw, 128px) 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 50% 100%, rgba(228,182,111,.1), transparent 55%); text-align: center; }
+    .contact h2 { max-width: 740px; margin: 14px auto 18px; font: 500 clamp(43px, 7vw, 78px)/1 var(--serif); letter-spacing: -.05em; }
+    .contact > .wrap > p { margin: 0 auto 26px; color: var(--muted); font-size: 14px; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
+    .contact-actions .button:hover { background: var(--gold); border-color: var(--gold); color: #19150f; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr .78fr; gap: 34px; }
+      .portrait-frame { height: 360px; }
+      .project-count { left: -25px; }
+      .availability { right: -13px; }
+      .film-grid { grid-template-columns: repeat(2, 1fr); }
+      .film-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: .9fr 1.1fr; }
+      .film-card:last-child .art { min-height: 100%; }
+      .about-grid { gap: 44px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      .nav { min-height: 66px; }
+      .brand { font-size: 13px; }
+      .nav-links { gap: 13px; font-size: 11px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .nav-links .nav-contact { padding: 8px 11px; }
+      .hero { padding: 64px 0 54px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 47px; }
+      h1 { max-width: 520px; font-size: clamp(54px, 15vw, 78px); }
+      .hero-visual { width: min(78%, 330px); justify-self: center; margin-top: 2px; }
+      .portrait-frame { height: 350px; }
+      .project-count { top: 35px; left: -40px; }
+      .availability { right: -35px; bottom: 72px; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .stat { padding: 19px 11px; }
+      .stat:first-child { padding-left: 0; }
+      .stat strong { font-size: 23px; }
+      .stat span { font-size: 8px; letter-spacing: .08em; }
+      .section-heading { display: block; margin-bottom: 27px; }
+      .section-note { margin-top: 13px; }
+      .film-grid { grid-template-columns: 1fr; }
+      .film-card:last-child { display: block; grid-column: auto; }
+      .film-card:last-child .art { min-height: 250px; }
+      .film-content p { min-height: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 37px; }
+      .dev-grid { grid-template-columns: 1fr; }
+      .dev-card p { min-height: 0; }
+      .footer-row { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-    <h1 style="color: red;">
-        Hello my name is uday
-    </h1>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Uday Sharma home"><span class="brand-mark">US</span><span>Uday Sharma</span></a>
+      <div class="nav-links">
+        <a href="#work">Selected work</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid wrap">
+        <div>
+          <div class="eyebrow">AI filmmaking · visual storytelling</div>
+          <h1 id="hero-title">I build cinematic worlds <em>with AI.</em></h1>
+          <p class="hero-copy">I’m Uday Sharma, a Lead AI Filmmaking Artist at Gamics Studios. I shape characters, scenes and visual continuity into stories that hold together from the first frame to the final cut.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore selected work <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button" href="mailto:udaysharma160703@gmail.com">MAIL <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Portrait of Uday Sharma">
+          <div class="project-count"><strong>10+</strong><span>AI film projects</span></div>
+          <div class="portrait-frame">
+            <img src="https://avatars.githubusercontent.com/u/194587077?v=4" alt="Uday Sharma" width="380" height="440">
+            <div class="portrait-caption"><div><strong>Uday Sharma</strong><span>Lead AI Filmmaking Artist</span></div><span>India · IST</span></div>
+          </div>
+          <div class="availability"><i aria-hidden="true"></i> Open to creative conversations</div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap stats" aria-label="Career highlights">
+      <div class="stat"><strong>10+</strong><span>AI film projects</span></div>
+      <div class="stat"><strong>90 min</strong><span>Fantasy series</span></div>
+      <div class="stat"><strong>End to end</strong><span>From scene to final cut</span></div>
+    </div>
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">Selected stories</div><h2 id="work-title">AI filmmaking</h2></div>
+        <p class="section-note">A few projects from the worlds I help bring to the screen.</p>
+      </div>
+      <div class="film-grid">
+        <article class="film-card">
+          <div class="art art-alpha"><div class="art-top"><span>AI microdrama · Kuku TV</span><span class="art-mark">01</span></div><div class="art-title"><small>Fantasy series</small>One Night<br>with the Alpha</div></div>
+          <div class="film-content"><h3>One Night with the Alpha</h3><p>A 90-minute fantasy series about a family who can transform between human and wolf. LinkedIn shared its release and a milestone of 1.4M displayed views.</p><div class="film-meta"><span>Series · 90 minutes</span><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7500893554689421312/" target="_blank" rel="noreferrer">LinkedIn post <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+        <article class="film-card">
+          <div class="art art-hanuman"><div class="art-top"><span>AI mythology · Ramayana</span><span class="art-mark">02</span></div><div class="art-title"><small>Mythology sequence</small>Hanuman<br>Ji</div></div>
+          <div class="film-content"><h3>Hanuman Ji — Lanka sequence</h3><p>Contributed to the final video in an AI filmmaking series, featuring Hanuman Ji against a fiery cityscape.</p><div class="film-meta"><span>AI film · Series finale</span><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7500878357107105792/" target="_blank" rel="noreferrer">LinkedIn post <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+        <article class="film-card">
+          <div class="art art-shakuni"><div class="art-top"><span>AI-generated film · Mahabharat</span><span class="art-mark">03</span></div><div class="art-title"><small>Gamics Studios</small>Shakuni:<br>The Silent Revenge</div></div>
+          <div class="film-content"><h3>Shakuni: The Silent Revenge</h3><p>An AI-generated Mahabharat movie from Gamics Studios, built around the strategist whose choices shape the epic.</p><div class="film-meta"><span>AI film · Mythology</span><a class="text-link" href="https://www.youtube.com/watch?v=QNsIl_sJHMA" target="_blank" rel="noreferrer">Watch film <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+      </div>
+      <p class="film-note">One Night with the Alpha’s rankings and view count are from a LinkedIn post at the time it was shared.</p>
+    </section>
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">The craft behind the frame</div>
+          <h2 id="about-title">A story should feel like one world.</h2>
+          <p>My work brings generative AI into a filmmaking process grounded in visual direction. I focus on keeping characters recognizable, shots connected and every image in service of the story—then carry the edit through finishing and delivery.</p>
+          <div class="experience">
+            <div class="experience-label">Experience</div>
+            <div class="experience-item"><div><strong>Lead AI Filmmaking Artist</strong><span>Gamics Studios</span></div><time>2025 — Present</time></div>
+            <div class="experience-item"><div><strong>Python Full-Stack Developer</strong><span>Tata Consultancy Services</span></div><time>2024 — 2025</time></div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow">From brief to final delivery</div>
+          <div class="process-list">
+            <div class="process-row"><span>01</span><div><strong>Build a consistent visual world</strong><p>Character design, visual references and continuity across scenes.</p></div></div>
+            <div class="process-row"><span>02</span><div><strong>Shape each shot with intent</strong><p>Cinematic framing, camera language, performance and atmosphere.</p></div></div>
+            <div class="process-row"><span>03</span><div><strong>Create and refine</strong><p>AI-generated imagery and motion, supported by 3D and visual effects where needed.</p></div></div>
+            <div class="process-row"><span>04</span><div><strong>Edit, finish and deliver</strong><p>Bring the sequences together with a clear rhythm and a polished final cut.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section dev-section wrap" id="development" aria-labelledby="dev-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">A second chapter</div><h2 id="dev-title">Selected development</h2></div>
+        <p class="section-note">I also build useful software. Here are three projects—kept brief and focused.</p>
+      </div>
+      <div class="dev-grid">
+        <article class="dev-card"><span class="dev-number">01 / PRIVATE PROJECT</span><h3>Book Library</h3><p>A Django reading platform for authors to publish and readers to discover, follow and save books.</p><div class="dev-links"><a href="https://github.com/udaysharma192/Book_library_app" target="_blank" rel="noreferrer">GitHub · private ↗</a><span style="color:var(--muted);font-size:10px">No public demo</span></div></article>
+        <article class="dev-card"><span class="dev-number">02 / WEB APP</span><h3><a class="dev-title-link" href="https://encore.encouragingloon.chatgpt.site" target="_blank" rel="noreferrer">Encore</a></h3><p>An event discovery and ticket-booking app for finding shows and managing bookings.</p><div class="dev-links"><a href="https://encore.encouragingloon.chatgpt.site" target="_blank" rel="noreferrer">Live app ↗</a><a href="https://github.com/udaysharma192/encore" target="_blank" rel="noreferrer">GitHub ↗</a></div></article>
+        <article class="dev-card"><span class="dev-number">03 / CREATIVE TOOL</span><h3><a class="dev-title-link" href="https://udaysharma192.github.io/multiplay-video-canvas/" target="_blank" rel="noreferrer">Multiplay Video Canvas</a></h3><p>A visual canvas for arranging and playing multiple videos side by side.</p><div class="dev-links"><a href="https://udaysharma192.github.io/multiplay-video-canvas/" target="_blank" rel="noreferrer">Live app ↗</a><a href="https://github.com/udaysharma192/multiplay-video-canvas" target="_blank" rel="noreferrer">GitHub ↗</a></div></article>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="eyebrow" style="justify-content:center">Have a story in mind?</div>
+        <h2 id="contact-title">Let’s make something worth watching.</h2>
+        <p>For AI film projects, creative collaborations and production conversations.</p>
+        <div class="contact-actions">
+          <a class="button" href="mailto:udaysharma160703@gmail.com">MAIL <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.linkedin.com/in/udaysharma192" target="_blank" rel="noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/udaysharma192" target="_blank" rel="noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© 2026 Uday Sharma · Made for stories that stay with you.</span><div class="footer-links"><a href="#top">Back to top ↑</a><a href="https://udaysharma192.github.io/">Portfolio home</a></div></div></footer>
 </body>
 </html>
+
